@@ -24,7 +24,18 @@ dataset of verified fake postings.
 5. Trains 3 models — automatically selects best (excludes perfect scores)
 6. Explains predictions with SHAP + human-readable red flag checklist
 
-## Setup
+## Run with Docker (recommended)
+
+The easiest way to run the project — no Python setup needed.
+
+```bash
+docker build -t fake-job-detector .
+docker run -p 8501:8501 fake-job-detector
+```
+
+Then open: http://localhost:8501
+
+## Run locally
 
 ### Requirements
 - Python 3.10+
@@ -32,10 +43,11 @@ dataset of verified fake postings.
 
 ### Installation
 ```bash
-git clone https://github.com/YOUR_USERNAME/fake-job-detector.git
+git clone https://github.com/Malek-Meziane/fake-job-detector.git
 cd fake-job-detector
 python -m venv .venv
 .venv\Scripts\activate.bat   # Windows
+source .venv/bin/activate    # Mac/Linux
 pip install -r requirements.txt
 ```
 
@@ -77,26 +89,30 @@ streamlit run app.py
 ```
 
 ## Project structure
-## Project structure
 fake_job_detector/
 ├── src/
-│   ├── scraper.py          ← LinkedIn job scraping
+│   ├── scraper.py          ← LinkedIn job scraping (JobSpy)
 │   ├── data_loader.py      ← merge real + fake datasets
 │   ├── preprocessor.py     ← NLP cleaning pipeline
-│   ├── features.py         ← TF-IDF + red flag features
-│   ├── model.py            ← train and evaluate models
+│   ├── features.py         ← TF-IDF + 10 red flag features
+│   ├── model.py            ← train, evaluate, auto-select best
 │   └── explainer.py        ← SHAP + red flag report
 ├── app.py                  ← Streamlit interface
+├── Dockerfile              ← Docker containerisation
+├── .dockerignore
 └── requirements.txt
+
 ## Technical choices
 - **Real scraped data** — LinkedIn jobs via JobSpy, not a static dataset
 - **Dual features** — TF-IDF captures word patterns, red flags capture fraud structure
 - **Bigrams** — captures "no experience", "work from home" as single features
 - **Overfitting guard** — automatically excludes models with perfect scores
 - **Dual explainability** — SHAP for technical users, red flag checklist for everyone
+- **Docker** — fully containerised, runs anywhere with one command
 
 ## What I'd add next
 - URL scraping: paste a job URL instead of copying text
 - More training data: scrape more job categories and locations
 - BERT embeddings instead of TF-IDF for richer text understanding
 - Browser extension to analyse jobs directly on LinkedIn
+- CI/CD pipeline with GitHub Actions
