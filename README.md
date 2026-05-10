@@ -5,7 +5,7 @@ using real scraped LinkedIn data combined with the EMSCAD academic
 dataset of verified fake postings.
 
 ## Demo
-![Demo](fake_job_detector.gif)
+![Demo](fake_job_detector_demo.gif)
 
 ## Results
 
